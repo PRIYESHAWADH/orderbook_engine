@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 ULTRA-HIGH PERFORMANCE ORDER BOOK ENGINE - Multi-Currency Trading System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 1.5rem 2rem;
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            background: linear-gradient(45deg, #00ffff, #00ff88, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #00ffff;
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Currency and Real-time Controls */
+        .controls-section {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(0, 255, 136, 0.1));
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            color: #00ffff;
+        }
+
+        .control-group select,
+        .control-group input[type="checkbox"] {
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .control-group select:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .realtime-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .realtime-toggle input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #00ff88;
+        }
+
+        /* Performance Overview - The Heart of the System */
+        .performance-overview {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(0, 255, 136, 0.1));
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .performance-overview h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #00ffff;
+        }
+
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .performance-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .performance-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+        }
+
+        .performance-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #00ffff;
+        }
+
+        .performance-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #00ff88;
+            margin-bottom: 0.5rem;
+        }
+
+        .performance-label {
+            font-size: 0.9rem;
+            color: #cccccc;
+            opacity: 0.8;
+        }
+
+        /* System Status */
+        .system-status {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .system-status h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #00ffff;
+            text-align: center;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .status-item.connected {
+            border: 1px solid #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .status-item.disconnected {
+            border: 1px solid #ff4444;
+            background: rgba(255, 68, 68, 0.1);
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .status-item.connected .status-dot {
+            background: #00ff88;
+        }
+
+        .status-item.disconnected .status-dot {
+            background: #ff4444;
+        }
+
+        .status-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Main Trading Interface */
+        .trading-interface {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Order Book Section */
+        .order-book-section {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+
+        .order-book-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #00ffff;
+            text-align: center;
+        }
+
+        .order-book-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .order-book-side {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 1rem;
+        }
+
+        .order-book-side h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: #00ff88;
+        }
+
+        .order-book-side.asks h4 {
+            color: #ff4444;
+        }
+
+        .order-book-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .order-book-row:last-child {
+            border-bottom: none;
+        }
+
+        .order-book-row.bid {
+            background: rgba(0, 255, 136, 0.05);
+        }
+
+        .order-book-row.ask {
+            background: rgba(255, 68, 68, 0.05);
+        }
+
+        .order-book-row .price {
+            font-weight: 600;
+            color: #00ff88;
+        }
+
+        .order-book-row.ask .price {
+            color: #ff4444;
+        }
+
+        /* Order Form Section */
+        .order-form-section {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+
+        .order-form-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #00ffff;
+            text-align: center;
+        }
+
+        .order-form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #00ffff;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 0.8rem 1rem;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #00ffff, #00ff88);
+            color: #000000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Market Data Section */
+        .market-data-section {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .market-data-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #00ffff;
+            text-align: center;
+        }
+
+        .market-data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .market-data-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .market-data-item .label {
+            font-weight: 600;
+            color: #00ffff;
+        }
+
+        .market-data-item .value {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .market-data-item .value.price.positive {
+            color: #00ff88;
+        }
+
+        .market-data-item .value.price.negative {
+            color: #ff4444;
+        }
+
+        .market-data-item .value.positive {
+            color: #00ff88;
+        }
+
+        .market-data-item .value.negative {
+            color: #ff4444;
+        }
+
+        /* Trades Section */
+        .trades-section {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .trades-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #00ffff;
+            text-align: center;
+        }
+
+        .trades-container {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .trade-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 1rem;
+            padding: 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .trade-row:last-child {
+            border-bottom: none;
+        }
+
+        .trade-row .side.buy {
+            color: #00ff88;
+            font-weight: 600;
+        }
+
+        .trade-row .side.sell {
+            color: #ff4444;
+            font-weight: 600;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #666666, #888888);
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 102, 102, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #00ff88, #00cc66);
+            color: #000000;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #ff4444, #cc3333);
+            color: #ffffff;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 68, 68, 0.3);
+        }
+
+        /* Performance Test Section */
+        .performance-test-section {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .performance-test-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #00ffff;
+        }
+
+        .test-progress {
+            width: 100%;
+            height: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 1rem 0;
+            position: relative;
+        }
+
+        .test-progress-bar {
+            height: 100%;
+            background: linear-gradient(45deg, #00ffff, #00ff88);
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+            font-weight: 600;
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            max-width: 400px;
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        .notification.success {
+            background: linear-gradient(45deg, #00ff88, #00cc66);
+            color: #000000;
+        }
+
+        .notification.error {
+            background: linear-gradient(45deg, #ff4444, #cc3333);
+        }
+
+        .notification.info {
+            background: linear-gradient(45deg, #00ffff, #00ccff);
+            color: #000000;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .trading-interface {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .controls-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 255, 255, 0.5);
+        }
+
+        .help-toggle {
+            background: linear-gradient(45deg, #00ffff, #00ff88);
+            color: #000000;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .help-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .help-panel {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+            display: none;
+            backdrop-filter: blur(20px);
+        }
+
+        .help-panel.show {
+            display: block;
+        }
+
+        .help-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(0, 255, 255, 0.05);
+            border-radius: 15px;
+            border-left: 4px solid #00ffff;
+        }
+
+        .help-section h3 {
+            color: #00ffff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .help-section p {
+            margin-bottom: 1rem;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .help-section ul, .help-section ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .help-section li {
+            margin-bottom: 0.5rem;
+            color: #cccccc;
+            line-height: 1.5;
+        }
+
+        .help-section strong {
+            color: #00ff88;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <div class="header">
+        <h1>🚀 ULTRA-HIGH PERFORMANCE ORDER BOOK ENGINE</h1>
+        <p>Multi-Currency Trading System with Real-Time Processing</p>
+        <button class="help-toggle" onclick="toggleHelp()">📚 Show Help & Explanations</button>
+    </div>
+
+    <!-- Help Panel -->
+    <div class="help-panel" id="helpPanel">
+        <div class="help-section">
+            <h3>🎯 What is This System?</h3>
+            <p>This is an <strong>ULTRA-HIGH PERFORMANCE ORDER BOOK ENGINE</strong> - a professional-grade trading system that can process over 1 million orders per second with ultra-low latency (under 100 nanoseconds). Think of it as a super-fast, super-smart trading computer that matches buy and sell orders automatically.</p>
+        </div>
+
+        <div class="help-section">
+            <h3>💡 How Does It Work? (Simple Explanation)</h3>
+            <p><strong>Imagine a digital marketplace where people want to buy and sell things:</strong></p>
+            <ul>
+                <li>📈 <strong>Buyers</strong> place "buy orders" saying "I want to buy at this price"</li>
+                <li>📉 <strong>Sellers</strong> place "sell orders" saying "I want to sell at this price"</li>
+                <li>⚡ <strong>The Engine</strong> automatically matches them when prices meet</li>
+                <li>💰 <strong>Result</strong> - trades happen instantly, automatically!</li>
+            </ul>
+        </div>
+
+        <div class="help-section">
+            <h3>🌍 Multi-Currency Support</h3>
+            <p>This system works with <strong>multiple currencies</strong> including Indian Rupees (₹) and US Dollars ($). You can:</p>
+            <ul>
+                <li>🔄 <strong>Switch currencies</strong> using the dropdown above</li>
+                <li>💱 <strong>See real-time exchange rates</strong> for all supported currencies</li>
+                <li>🌐 <strong>Trade in your preferred currency</strong> - no need to convert manually</li>
+                <li>📊 <strong>View all data</strong> in your chosen currency</li>
+            </ul>
+        </div>
+
+        <div class="help-section">
+            <h3>⚡ Real-Time vs Manual Mode</h3>
+            <p><strong>Real-Time Mode (Recommended):</strong></p>
+            <ul>
+                <li>🔄 <strong>Automatic updates</strong> - data refreshes every second</li>
+                <li>📊 <strong>Live performance monitoring</strong> - see speed and efficiency in real-time</li>
+                <li>🚀 <strong>Background processing</strong> - engine works continuously</li>
+                <li>📈 <strong>Live market data</strong> - prices and volumes update automatically</li>
+            </ul>
+            <p><strong>Manual Mode:</strong></p>
+            <ul>
+                <li>⏸️ <strong>Manual refresh</strong> - you control when data updates</li>
+                <li>🔍 <strong>On-demand processing</strong> - engine only works when you ask</li>
+                <li>📱 <strong>Better for mobile</strong> - saves battery and data</li>
+            </ul>
+        </div>
+
+        <div class="help-section">
+            <h3>🔧 How to Use This Dashboard</h3>
+            <p><strong>Step-by-step guide:</strong></p>
+            <ol>
+                <li><strong>Choose Currency:</strong> Select USD or INR from the dropdown</li>
+                <li><strong>Enable Real-Time:</strong> Check the "Real-Time Mode" box for live updates</li>
+                <li><strong>Place Orders:</strong> Use the order form to buy or sell</li>
+                <li><strong>Monitor Performance:</strong> Watch the real-time performance metrics</li>
+                <li><strong>View Order Book:</strong> See all pending buy/sell orders</li>
+                <li><strong>Track Trades:</strong> Monitor completed transactions</li>
+            </ol>
+        </div>
+
+        <div class="help-section">
+            <h3>📊 Understanding the Dashboard Sections</h3>
+            <p><strong>Each section explained:</strong></p>
+            <ul>
+                <li>🎯 <strong>System Status:</strong> Shows if the engine is running, memory usage, and performance</li>
+                <li>�� <strong>Order Book:</strong> Lists all pending buy/sell orders waiting to be matched</li>
+                <li>📝 <strong>Order Form:</strong> Where you place new buy/sell orders</li>
+                <li>📈 <strong>Market Data:</strong> Live prices, volumes, and market statistics</li>
+                <li>💰 <strong>Trades:</strong> History of completed transactions</li>
+                <li>⚡ <strong>Performance Test:</strong> Test the engine's speed and capacity</li>
+            </ul>
+        </div>
+
+        <div class="help-section">
+            <h3>🚀 Performance Features Explained</h3>
+            <p><strong>Why is this system so fast?</strong></p>
+            <ul>
+                <li>⚡ <strong>Ultra-Low Latency:</strong> Processes orders in under 100 nanoseconds (0.0000001 seconds!)</li>
+                <li>🚀 <strong>High Throughput:</strong> Can handle over 1 million orders per second</li>
+                <li>🧠 <strong>Smart Algorithms:</strong> Uses advanced matching algorithms for optimal order execution</li>
+                <li>💾 <strong>Memory Optimization:</strong> Everything stored in ultra-fast memory for instant access</li>
+                <li>🔄 <strong>Lock-Free Design:</strong> Multiple operations can happen simultaneously without waiting</li>
+            </ul>
+        </div>
+
+        <div class="help-section">
+            <h3>🔒 Safety & Risk Management</h3>
+            <p><strong>Built-in safety features:</strong></p>
+            <ul>
+                <li>✅ <strong>Order Validation:</strong> All orders are checked before processing</li>
+                <li>⚠️ <strong>Risk Limits:</strong> Prevents excessive risk exposure</li>
+                <li>📊 <strong>Real-Time Monitoring:</strong> Continuous oversight of all operations</li>
+                <li>🔄 <strong>Automatic Recovery:</strong> System recovers from errors automatically</li>
+                <li>📝 <strong>Complete Logging:</strong> Every action is recorded for audit purposes</li>
+            </ul>
+        </div>
+
+        <div class="help-section">
+            <h3>❓ Common Questions</h3>
+            <p><strong>Q: What happens if I place a wrong order?</strong><br>
+            A: You can cancel most orders before they're executed. The system also has built-in validation.</p>
+            
+            <p><strong>Q: How do I know if my order was filled?</strong><br>
+            A: Check the "Trades" section - it shows all completed transactions in real-time.</p>
+            
+            <p><strong>Q: Can I trade in different currencies?</strong><br>
+            A: Yes! Use the currency selector to switch between USD, INR, and other supported currencies.</p>
+            
+            <p><strong>Q: What's the difference between Limit and Market orders?</strong><br>
+            A: Limit orders specify a price, Market orders execute immediately at the best available price.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Currency and Real-time Controls -->
+        <div class="controls-section">
+            <div class="control-group">
+                <label for="currencySelector">Currency:</label>
+                <select id="currencySelector">
+                    <option value="USD">USD ($)</option>
+                    <option value="INR">INR (₹)</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="realtimeToggle">Real-time Mode:</label>
+                <div class="realtime-toggle">
+                    <input type="checkbox" id="realtimeToggle" checked>
+                    <span>Ultra-Fast Processing</span>
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <button id="performanceTest" class="btn btn-success">🚀 Performance Test</button>
+            </div>
+        </div>
+
+        <!-- Performance Overview -->
+        <div class="performance-overview">
+            <h2>⚡ System Performance Metrics</h2>
+            <div class="performance-grid" id="performanceContainer">
+                <div class="performance-card">
+                    <h3>Orders/Second</h3>
+                    <div class="performance-value">0</div>
+                    <div class="performance-label">Throughput</div>
+                </div>
+                <div class="performance-card">
+                    <h3>Total Orders</h3>
+                    <div class="performance-value">0</div>
+                    <div class="performance-label">Processed</div>
+                </div>
+                <div class="performance-card">
+                    <h3>Avg Latency</h3>
+                    <div class="performance-value">0ms</div>
+                    <div class="performance-label">Response Time</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Status -->
+        <div class="system-status">
+            <h3>🔌 System Status</h3>
+            <div class="status-grid" id="systemStatusContainer">
+                <div class="status-item connecting">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Engine: Connecting...</span>
+                </div>
+                <div class="status-item connecting">
+                    <span class="status-dot"></span>
+                    <span class="status-text">WebSocket: Connecting...</span>
+                </div>
+                <div class="status-item connecting">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Data Feed: Connecting...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Trading Interface -->
+        <div class="trading-interface">
+            <!-- Order Book Section -->
+            <div class="order-book-section">
+                <h3>📚 Live Order Book</h3>
+                <div class="order-book-container">
+                    <div class="order-book-side">
+                        <h4>🟢 Bids (Buy Orders)</h4>
+                        <div id="bidsContainer">
+                            <div class="order-book-row bid">
+                                <span class="price">$0.00</span>
+                                <span class="quantity">0.0000</span>
+                                <span class="total">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-book-side asks">
+                        <h4>🔴 Asks (Sell Orders)</h4>
+                        <div id="asksContainer">
+                            <div class="order-book-row ask">
+                                <span class="price">$0.00</span>
+                                <span class="quantity">0.0000</span>
+                                <span class="total">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Form Section -->
+            <div class="order-form-section">
+                <h3>📝 Place New Order</h3>
+                <form id="orderForm" class="order-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="orderSymbol">Symbol</label>
+                            <input type="text" id="orderSymbol" value="BTCUSD" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderSide">Side</label>
+                            <select id="orderSide" required>
+                                <option value="buy">🟢 Buy</option>
+                                <option value="sell">🔴 Sell</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="orderType">Order Type</label>
+                            <select id="orderType" required>
+                                <option value="limit">Limit</option>
+                                <option value="market">Market</option>
+                                <option value="ioc">IOC</option>
+                                <option value="fok">FOK</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderPrice">Price</label>
+                            <input type="number" id="orderPrice" step="0.01" placeholder="Enter price" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="orderQuantity">Quantity</label>
+                        <input type="number" id="orderQuantity" step="0.0001" placeholder="Enter quantity" required>
+                    </div>
+                    
+                    <button type="submit" id="submitOrder" class="btn btn-primary">🚀 Submit Order</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Market Data Section -->
+        <div class="market-data-section">
+            <h3>📊 Live Market Data</h3>
+            <div class="market-data-grid" id="marketDataContainer">
+                <div class="market-data-item">
+                    <span class="label">Last Price:</span>
+                    <span class="value price">$0.00</span>
+                </div>
+                <div class="market-data-item">
+                    <span class="label">Spread:</span>
+                    <span class="value">$0.00</span>
+                </div>
+                <div class="market-data-item">
+                    <span class="label">Mid Price:</span>
+                    <span class="value">$0.00</span>
+                </div>
+                <div class="market-data-item">
+                    <span class="label">Total Volume:</span>
+                    <span class="value">0.0000</span>
+                </div>
+                <div class="market-data-item">
+                    <span class="label">24h Change:</span>
+                    <span class="value">0.00%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trades Section -->
+        <div class="trades-section">
+            <h3>💱 Recent Trades</h3>
+            <div class="trades-container" id="tradesContainer">
+                <div class="trade-row">
+                    <span class="time">--:--:--</span>
+                    <span class="price">$0.00</span>
+                    <span class="quantity">0.0000</span>
+                    <span class="side">--</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button onclick="refreshOrderBook()" class="btn btn-secondary">🔄 Refresh Order Book</button>
+            <button onclick="clearOrders()" class="btn btn-danger">🗑️ Clear Orders</button>
+            <button onclick="exportData()" class="btn btn-success">📊 Export Data</button>
+        </div>
+
+        <!-- Performance Test Section -->
+        <div class="performance-test-section">
+            <h3>🧪 Performance Testing</h3>
+            <p>Test the system with high-volume order processing</p>
+            <div class="test-progress">
+                <div class="test-progress-bar" id="testProgress">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

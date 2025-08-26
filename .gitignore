@@ -1,0 +1,121 @@
+# Build outputs
+build/
+bin/
+lib/
+obj/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.pid
+*.lock
+logs/
+temp/
+
+# Test outputs
+test_results/
+coverage/
+*.gcov
+*.gcda
+*.gcno
+*.prof
+*.profdata
+
+# Documentation builds
+docs/build/
+docs/_build/
+docs/html/
+docs/latex/
+
+# Dependencies
+vcpkg_installed/
+conan/
+third_party/
+external/
+
+# OS specific
+*.exe
+*.dll
+*.so
+*.dylib
+*.app
+
+# Compiler specific
+*.gch
+*.pch
+*.pdb
+*.ilk
+*.exp
+
+# Profiling and debugging
+*.prof
+*.profdata
+*.trace
+*.perf
+*.cache
+
+# Memory checkers
+valgrind-out.txt
+*.vglog
+
+# Package managers
+package-lock.json
+yarn.lock
+Pipfile.lock
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+
+# Generated source files
+generated/
+auto/
+
+# Performance data
+*.perf
+*.flamegraph
+*.svg
+
+# Core dumps
+core
+core.*
+*.core
+
+# Temporary build artifacts
+*.tmp
+*.temp
+*.cache
+*.log
